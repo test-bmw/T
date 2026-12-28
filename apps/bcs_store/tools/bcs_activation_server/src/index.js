@@ -1,6 +1,6 @@
 /* BCS Store activation: a Cloudflare Worker (free tier) with a D1 database, next to bcs-stats (analytics/worker). Signs the
  * token the BCS Installer writes onto a car so bcs_store refuses to run unless it carries one for that exact car
- * (apps/bcs_store/src/bcs_activation.js) - the one thing that stops someone adding bcs-asia/app-store as a source in a
+ * (apps/bcs_store/src/bcs_activation.js) - the one thing that stops someone adding coffeexcoding-MY/T as a source in a
  * different store app and getting a working BCS Store without the Installer.
  *
  *   POST /v1/activate   Authorization: Bearer <INSTALLER_TOKEN>   { vin, hwid }   -> { payload, signature }

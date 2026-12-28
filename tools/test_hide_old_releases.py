@@ -6,7 +6,7 @@ import copy, hashlib, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hide_old_releases as H
 
-A, B = 'bcs-asia/app-store', 'bcs-asia/bcs-apps'
+A, B = 'coffeexcoding-MY/T', 'coffeexcoding-MY/TA'
 U = 'https://github.com/%s/releases/download/%s/%s'
 
 

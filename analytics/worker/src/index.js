@@ -40,7 +40,7 @@ import { api as clusterApi, checkIn } from './cluster.js';
 
 const ONLINE_S = 10 * 60;          // online: heard from in the last ten minutes (two pings missed = gone)
 const THROTTLE_S = 30;             // a check-in sooner than this after the last one is ignored
-const RAW = 'https://raw.githubusercontent.com/bcs-asia/app-store/main/announcements/';
+const RAW = 'https://raw.githubusercontent.com/coffeexcoding-MY/T/main/announcements/';
 const IMG = /^[A-Za-z0-9._-]{1,100}\.png$/;
 const NO_SHA = '0'.repeat(64);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;

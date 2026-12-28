@@ -15,7 +15,7 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 
-const REPO = 'bcs-asia/app-store';
+const REPO = 'coffeexcoding-MY/T';
 const APP = path.join(__dirname, '..', 'apps', 'bcs_store');
 const out = path.resolve(process.argv[2] || 'release-out');
 const pkg = JSON.parse(fs.readFileSync(path.join(APP, 'package', 'package.json'), 'utf8'));

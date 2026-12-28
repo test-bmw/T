@@ -109,23 +109,23 @@ const WHICH = require('./bcs_id.js');
 const APP_ID = WHICH.ID;
 // retired: bcs-develop's feeds, and community feeds that proved not to work on the cars (error or sign-in needed); removed from the updater when found
 // (3.4.22: pinguinooo, hexlay and NamelsMissing are back on the list: they could be read again when this was checked)
-// 3.4.31: bcs-asia/bcs-apps on the generic releases channel is retired too - that channel picked whichever release GitHub calls
+// 3.4.31: coffeexcoding-MY/TA on the generic releases channel is retired too - that channel picked whichever release GitHub calls
 // "latest", not necessarily the car's own head unit, so it is replaced below by a release-asset URL per head unit; a car that
 // already added the old github source (3.4.30-3.4.31) has it dropped here, once, and the new URL takes its place.
-const RETIRED_SOURCE = new RegExp('^(bcs-develop/|bcs-asia/bcs-apps$|' + ['eroobeeroo/idrive7-apps', 'arefahmad/idrive7-apps', 'nickgcode/idrive7-apps',
+const RETIRED_SOURCE = new RegExp('^(bcs-develop/|coffeexcoding-MY/TA$|' + ['eroobeeroo/idrive7-apps', 'arefahmad/idrive7-apps', 'nickgcode/idrive7-apps',
     'aurelmarius/bmw-games', 'isaakbruno2/carplay-map-cluster', 'istt1899/x3', 'waliworld/MGU-Styles2'].map((r) => r.replace(/[/-]/g, '\\$&') + '$').join('|') + ')', 'i');
 // [repo, channel]: BCS's own source first, then the community feeds BCS Store adds when they are missing
 /* [repo, channel, head unit (optional: only for cars with that head unit)]; channel 'https' means repo is actually a direct
  * release-asset URL (added as an https source, not a github one) - see _ensureBcsSources. */
 const BCS_SOURCES = [
-    ['bcs-asia/app-store', 'releases'],
+    ['coffeexcoding-MY/T', 'releases'],
     // 3.4.31: BCS YouTube - one release-asset URL per head unit (each release carries its own catalog.json, so there is no
     // single "releases" channel that is right for both id7 and id8); 3.4.53: and BCS TUBE for iDrive 8
-    ['https://github.com/bcs-asia/bcs-apps/releases/download/id7/catalog.json', 'https', 'ID7'],
-    ['https://github.com/bcs-asia/bcs-apps/releases/download/id8/catalog.json', 'https', 'ID8'],
+    ['https://github.com/coffeexcoding-MY/TA/releases/download/id7/catalog.json', 'https', 'ID7'],
+    ['https://github.com/coffeexcoding-MY/TA/releases/download/id8/catalog.json', 'https', 'ID8'],
     // 3.4.45: BCS NAV (phone map, turn card and ETA on the cluster / HUD; iDrive 7) is public again - its own
     // release-asset catalog, same as 3.4.41 before 3.4.42 gated it off while a bug was being fixed
-    ['https://github.com/bcs-asia/bcs-apps/releases/download/nav/catalog.json', 'https', 'ID7'],
+    ['https://github.com/coffeexcoding-MY/TA/releases/download/nav/catalog.json', 'https', 'ID7'],
     ['bimmer-lab/apps', 'branch:main'],
     ['JustAnotherPU/ridetube', 'releases'],
     ['JustAnotherPU/mgu-apps', 'releases'],
@@ -2648,8 +2648,8 @@ class Store extends OnlineApp {
         this._text(C.removeTools, removeTools.length ? tr("Tools only it uses: {0}", removeTools.map((t) => `${t.title} ${t.installed}`).join(', ')) : '');
         this._show(C.removeAll, removeTools.length > 0);
 
-        // an updater that reports no sources or web hides Sources and Phone access. A BCS source (bcs-asia/app-store,
-        // bcs-asia/bcs-apps) is dropped here too, same as the touch grid's Sources tab (store_ui.js's isBcsSource) -
+        // an updater that reports no sources or web hides Sources and Phone access. A BCS source (coffeexcoding-MY/T,
+        // coffeexcoding-MY/TA) is dropped here too, same as the touch grid's Sources tab (store_ui.js's isBcsSource) -
         // this list-style Sources screen had been the one place still showing it, unfiltered, straight from the
         // updater's own state.
         const sources = connected && Array.isArray(st.sources) ? st.sources.filter((s) => !isBcsSource(s)) : null;

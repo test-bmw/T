@@ -409,7 +409,7 @@ console.log(`store_view: ${cases.length + clockCases.length} cases pass`);
 // 3.5.11: which updater is on the car, and BCS's tools that are still to come
 {
     const { updaterKind, ownToolsDue } = require('../src/store_view.js');
-    const label = 'https://github.com/bcs-asia/app-store/releases/download/tools/catalog.json';
+    const label = 'https://github.com/coffeexcoding-MY/T/releases/download/tools/catalog.json';
     const tool = (id, o) => row(Object.assign({ id, kind: 'tool', title: id, installed: '0.8.5', version: '1.0.0', status: 'update', source: 'mgu-store' }, o));
     const car = (upd, tools, s) => st({ sources: [src(Object.assign({ id: 'mgu-store', type: 'https', label, builtin: true, status: 'ok' }, s))],
         components: [tool('mgu-updater', { installed: upd, version: upd, status: 'installed' })].concat(tools || []) });

@@ -279,7 +279,7 @@ function run() {
         // it stays off the list entirely (row count unchanged, not just blanked), and its link never appears in any
         // write at all
         app._client.emit('state', Object.assign({}, ST, { sources: ST.sources.concat([{ id: 'bcs', type: 'github',
-            label: 'bcs-asia/app-store', builtin: false, usb: false, status: 'ok', auth: null, components: 9 }]) }));
+            label: 'coffeexcoding-MY/T', builtin: false, usb: false, status: 'ok', auth: null, components: 9 }]) }));
         return tick();
     }).then(() => {
         eq(last(/storeSourceList\.rows/), 'storeSourceList.rows=2', 'the BCS source adds no row');
@@ -771,7 +771,7 @@ function run() {
         const wasConnected = app._connected;
         app._connected = true;
         const stSources = { busy: false, unit: { hmi: 'ID7' }, sources: [{ id: 'a', label: 'bcs-develop/bcs-store' }, { id: 'b', label: 'bcs-develop/bcs-mgu-apps' }, { id: 'r1', label: 'nickgcode/idrive7-apps' }, { id: 'r2', label: 'aurelmarius/bmw-games' }, { id: 'k1', label: 'aurelmarius/bmw-apps' },
-            { id: 'c', label: 'bcs-asia/app-store' }] };
+            { id: 'c', label: 'coffeexcoding-MY/T' }] };
         app._ensureBcsSources(stSources);
         app._ensureBcsSources(stSources);
         app._ensureBcsSources(stSources);
@@ -792,16 +792,16 @@ function run() {
         // 3.4.45: BCS NAV's catalog is public again (same https add as BCS YouTube's, ID7 only)
         eq(youtubeAdds.length, HMI === 'ID8' ? 1 : 2, 'each BCS catalog for this head unit is added once');
         if (HMI === 'ID8') {     // 3.4.53: BCS TUBE for iDrive 8, and nothing made for iDrive 7
-            eq(youtubeAdds.map((x) => x.url), ['https://github.com/bcs-asia/bcs-apps/releases/download/id8/catalog.json'], 'iDrive 8: the id8 release asset only');
+            eq(youtubeAdds.map((x) => x.url), ['https://github.com/coffeexcoding-MY/TA/releases/download/id8/catalog.json'], 'iDrive 8: the id8 release asset only');
         } else {
-            eq(youtubeAdds.map((x) => x.url).sort(), ['https://github.com/bcs-asia/bcs-apps/releases/download/id7/catalog.json',
-                'https://github.com/bcs-asia/bcs-apps/releases/download/nav/catalog.json'].sort(), 'the id7 and nav release assets, not a generic releases channel');
+            eq(youtubeAdds.map((x) => x.url).sort(), ['https://github.com/coffeexcoding-MY/TA/releases/download/id7/catalog.json',
+                'https://github.com/coffeexcoding-MY/TA/releases/download/nav/catalog.json'].sort(), 'the id7 and nav release assets, not a generic releases channel');
         }
         // the BCS feed: one https source, its address carrying the install id and the versions, added once
         eq(feedAdds.length, 1, 'the BCS feed is added once');
         eq(/^https:\/\/bcs-stats\.bcs-asia\.workers\.dev\/v1\/feed\.json\?id=[0-9a-f-]{36}&v=[0-9.]+&hmi=ID[78]$/.test(feedAdds[0].url), true, 'the address carries the id, the Store version and the iDrive generation');
         const feedUrl = feedAdds[0].url;
-        const withFeed = { busy: false, unit: { hmi: 'ID7' }, sources: [{ id: 'f1', type: 'https', label: feedUrl, status: 'ok', error: null }, { id: 'c', label: 'bcs-asia/app-store' }],
+        const withFeed = { busy: false, unit: { hmi: 'ID7' }, sources: [{ id: 'f1', type: 'https', label: feedUrl, status: 'ok', error: null }, { id: 'c', label: 'coffeexcoding-MY/T' }],
             components: [{ id: 'bcsnews-a', source: 'f1', title: 'Hello', description: 'Body', author: '2026-11-19', icon: null }, { id: 'doom', source: 'c', title: 'DOOM', author: '' }] };
         const shown = app._shown(withFeed);
         eq([shown.sources.map((x) => x.id), shown.components.map((x) => x.id)], [['c'], ['doom']], 'the feed and its components are hidden from the screens');
@@ -993,7 +993,7 @@ function run() {
                 const dir0 = app._dataDir, lk = app._lock, w0 = lk.wanted;
                 app._dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bcs-tools-')); app._ownTools = null;
                 const t = (id, o) => comp(Object.assign({ id, kind: 'tool', installed: '0.8.5', version: '1.0.0', status: 'update', source: 'mgu-store' }, o));
-                const car = (o) => Object.assign({ online: true, busy: null, sources: [{ id: 'mgu-store', type: 'https', builtin: true, status: 'ok', label: 'https://github.com/bcs-asia/app-store/releases/download/tools/catalog.json' }],
+                const car = (o) => Object.assign({ online: true, busy: null, sources: [{ id: 'mgu-store', type: 'https', builtin: true, status: 'ok', label: 'https://github.com/coffeexcoding-MY/T/releases/download/tools/catalog.json' }],
                     components: [t('mgu-updater', { installed: '10.0.0', version: '10.0.0', status: 'installed' }), t('mgu-render'), t('mgu-uplink')] }, o);
                 const asks = (st) => { const n = sent.length; app._ensureOwnTools(st); return sent.slice(n).map((r) => `${r.op} ${r.id}`).join(); };
                 lk.wanted = () => true; eq(asks(car()), '', 'locked: nothing');
@@ -1041,7 +1041,7 @@ function run() {
             // feed off: all the feed sources left by earlier versions are removed at once, each once, and none is added
             app._feedOn = false;
             const left = ['a', 'b', 'c', 'd'].map((x, i) => ({ id: `z${x}`, type: 'https', label: `${feedUrl.split('?')[0]}?id=${i}&v=3.3.${i}`, status: 'ok' }));
-            const offSt = { busy: true, unit: { hmi: 'ID7' }, sources: left.concat([{ id: 'c', label: 'bcs-asia/app-store' }]), components: [] };
+            const offSt = { busy: true, unit: { hmi: 'ID7' }, sources: left.concat([{ id: 'c', label: 'coffeexcoding-MY/T' }]), components: [] };
             const m0 = sent.length;
             app._connected = true;
             app._purgeFeeds(offSt); app._purgeFeeds(offSt);
@@ -1080,11 +1080,11 @@ function run() {
             // exactly one feed source: with an extra one (an old address, or a doubled add) the extra goes, once; with one there, none is added
             const base = feedUrl.split('?')[0];
             const dup = Object.assign({}, withFeed, { sources: [{ id: 'f1', type: 'https', label: feedUrl, status: 'ok' }, { id: 'f2', type: 'https', label: `${base}?id=${feedUrl.split('id=')[1]}&v=3.3.6&hmi=ID7`, status: 'ok' },
-                { id: 'f3', type: 'https', label: `${base}?id=other&v=3.3.6`, status: 'ok' }, { id: 'c', label: 'bcs-asia/app-store' }] });
+                { id: 'f3', type: 'https', label: `${base}?id=other&v=3.3.6`, status: 'ok' }, { id: 'c', label: 'coffeexcoding-MY/T' }] });
             const n0 = sent.length;
             app._ensureFeed(dup); app._ensureFeed(dup);
             eq(sent.slice(n0).map(secretless), [{ op: 'source-remove', id: 'f2' }, { op: 'source-remove', id: 'f3' }], 'extra feed sources are removed, once each, the one with the current address is kept');
-            const one = Object.assign({}, withFeed, { sources: [{ id: 'f1', type: 'https', label: feedUrl, status: 'ok' }, { id: 'c', label: 'bcs-asia/app-store' }] });
+            const one = Object.assign({}, withFeed, { sources: [{ id: 'f1', type: 'https', label: feedUrl, status: 'ok' }, { id: 'c', label: 'coffeexcoding-MY/T' }] });
             const n1 = sent.length;
             app._ensureFeed(one);
             eq(sent.length - n1, 0, 'with one feed source there, nothing is sent');
@@ -1094,7 +1094,7 @@ function run() {
                 const attWas = Object.assign({}, app._bcsSourceAttempted);
                 const d = fs.mkdtempSync(path.join(os.tmpdir(), 'bcs_swap_'));
                 app._dataDir = d;
-                const oldSt = { busy: false, unit: { hmi: 'ID7' }, sources: [{ id: 'old', type: 'https', label: `${feedUrl.split('?')[0]}?id=${feedUrl.split('id=')[1].slice(0, 36)}`, status: 'ok' }, { id: 'c', label: 'bcs-asia/app-store' }], components: [] };
+                const oldSt = { busy: false, unit: { hmi: 'ID7' }, sources: [{ id: 'old', type: 'https', label: `${feedUrl.split('?')[0]}?id=${feedUrl.split('id=')[1].slice(0, 36)}`, status: 'ok' }, { id: 'c', label: 'coffeexcoding-MY/T' }], components: [] };
                 const s0 = sent.length;
                 app._ensureFeed(oldSt); app._ensureFeed(oldSt); app._ensureFeed(oldSt);
                 eq(sent.slice(s0).map(secretless), [{ op: 'source-remove', id: 'old' }], 'an older address: the source is removed once, however often the state comes');
@@ -1105,7 +1105,7 @@ function run() {
                 app._ensureFeed(oldSt); app._ensureFeed(oldSt);
                 eq(sent.slice(s1).length, 0, 'after a restart the same address is not replaced again');
                 // the source is gone: the new address is added once per run
-                const emptySt = Object.assign({}, oldSt, { sources: [{ id: 'c', label: 'bcs-asia/app-store' }] });
+                const emptySt = Object.assign({}, oldSt, { sources: [{ id: 'c', label: 'coffeexcoding-MY/T' }] });
                 const s2 = sent.length;
                 app._ensureFeed(emptySt); app._ensureFeed(emptySt);
                 eq(sent.slice(s2).filter((x) => x.op === 'source-add' && x.url === feedUrl).length, 1, 'then the new address is added once');
@@ -1126,7 +1126,7 @@ function run() {
                 const attWas = app._bcsSourceAttempted;
                 which.DEV = true;
                 const beside = [{ id: 'bcs_store', kind: 'app', installed: '3.4.60', source: 'c' }];
-                const st0 = { busy: false, unit: { hmi: 'ID7' }, sources: [{ id: 'c', label: 'bcs-asia/app-store' }], components: beside };
+                const st0 = { busy: false, unit: { hmi: 'ID7' }, sources: [{ id: 'c', label: 'coffeexcoding-MY/T' }], components: beside };
                 const theirs = (n) => ({ id: n, type: 'https', label: `${base}?id=${n}&v=3.4.60`, status: 'ok' });
                 app._bcsSourceAttempted = {};
                 const d0 = sent.length;
@@ -1137,7 +1137,7 @@ function run() {
                 eq(sent.slice(d0).map((x) => x.op), ['source-add'], 'DEV alone: the feed is added');
                 {   // 3.5.6: DEV's Apps page: every BCS app, installed or not, and a word when the test source cannot be read; BCS STORE's stays as it is
                     const storeUi = require(path.join(SRC, 'store_ui.js')), stWas = app._st;
-                    const at = (status) => { app._st = Object.assign({}, ST, { sources: [{ id: 'pub', type: 'github', label: 'bcs-asia/app-store', status: 'ok' }, { id: 'dev', type: 'github', label: 'bcs-asia/developers', status }],
+                    const at = (status) => { app._st = Object.assign({}, ST, { sources: [{ id: 'pub', type: 'github', label: 'coffeexcoding-MY/T', status: 'ok' }, { id: 'dev', type: 'github', label: 'bcs-asia/developers', status }],
                         components: [['bcs_store', 'pub', '3.5.1'], ['bcs_youtube', 'pub', null], ['bcs_nav_dev', 'dev', '1.8.34'], ['bcs_store_dev', 'dev', '3.5.6']].map(([id, source, installed]) =>
                             comp({ id, source, title: id, installed, status: installed ? 'installed' : 'available' })) });
                         const v = storeUi.view(Object.assign(app._drawnModel(), { locked: false, tab: 'store', query: '', stack: [{ name: 'main' }] })).values;
@@ -1187,7 +1187,7 @@ function run() {
                 which.DEV = false;
                 app._bcsSourceAttempted = attWas;
             }
-            const gone = { busy: false, unit: { hmi: 'ID7' }, sources: [{ id: 'c', label: 'bcs-asia/app-store' }], components: [] };
+            const gone = { busy: false, unit: { hmi: 'ID7' }, sources: [{ id: 'c', label: 'coffeexcoding-MY/T' }], components: [] };
             app._bcsSourceAttempted.feed = false;
             const n2 = sent.length;
             app._ensureFeed(gone); app._ensureFeed(gone); app._ensureFeed(gone);
@@ -1203,7 +1203,7 @@ function run() {
                 const readWas = activation.read;
                 let reads = 0;
                 activation.read = () => { reads += 1; return { product: 'BCS_STORE', hwid: activation.hwid(), vin: 'WBA00000000000001', issued: 1700000000 }; };
-                const goneVin = { busy: false, unit: { hmi: 'ID7' }, sources: [{ id: 'c', label: 'bcs-asia/app-store' }], components: [] };
+                const goneVin = { busy: false, unit: { hmi: 'ID7' }, sources: [{ id: 'c', label: 'coffeexcoding-MY/T' }], components: [] };
                 const feedOf = (from) => sent.slice(from).filter((x) => x.type === 'https' && /feed\.json/.test(x.url || ''));
                 const v0 = sent.length;
                 app._ensureFeed(goneVin);

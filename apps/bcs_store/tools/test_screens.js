@@ -130,7 +130,7 @@ ok(f.values.homeApps.items.length >= 4 && f.values.homeApps.items.every((t) => !
     st.sources.push({ id: 'dev', type: 'github', label: 'bcs-develop/bcs-store', builtin: false, usb: false, channel: 'releases', status: 'ok', error: null, auth: null, checkedAt: 1, components: 1 });
     st.components.push(Object.assign({}, st.components.find((c) => c.id === 'bcs_store'), { source: 'dev', version: '2.1.8' }));
     const g = frame(fixture.model({ tab: 'owned' }, st), { textScale: 1, focus: 0, scroll: {} });
-    eq(g.items.filter((i) => i.act && i.act.page && i.act.page.id === 'bcs_store').map((i) => i.act.page.source), ['bcs-asia'], 'BCS Store only from bcs-asia/app-store');
+    eq(g.items.filter((i) => i.act && i.act.page && i.act.page.id === 'bcs_store').map((i) => i.act.page.source), ['bcs-asia'], 'BCS Store only from coffeexcoding-MY/T');
 }
 // 3.4.62: a copy beside an installed one has the row id bcs_store@<source> and is blocked: not shown. BCS STORE DEV, only from
 // bcs-asia/developers, is an app beside BCS STORE
@@ -139,7 +139,7 @@ ok(f.values.homeApps.items.length >= 4 && f.values.homeApps.items.every((t) => !
     const src = (id, label) => ({ id, type: 'github', label, builtin: false, usb: false, channel: 'releases', status: 'ok', error: null, auth: null, checkedAt: 1, components: 1 });
     st.sources.push(src('dev', 'bcs-asia/developers'), src('x', 'someone/bcs-asia-developers'));
     const store = st.components.find((c) => c.id === 'bcs_store');
-    st.components.push(Object.assign({}, store, { id: 'bcs_store@dev', listedId: 'bcs_store', source: 'dev', title: 'Store DEV', installed: null, status: 'available', blocked: 'bcs_store is already installed from bcs-asia/app-store' }));
+    st.components.push(Object.assign({}, store, { id: 'bcs_store@dev', listedId: 'bcs_store', source: 'dev', title: 'Store DEV', installed: null, status: 'available', blocked: 'bcs_store is already installed from coffeexcoding-MY/T' }));
     const dev = { id: 'bcs_store_dev', source: 'dev', title: 'BCS STORE DEV', installed: null, status: 'available', uninstallable: true };
     st.components.push(Object.assign({}, store, dev));
     st.components.push(Object.assign({}, store, dev, { id: 'bcs_store_dev@x', listedId: 'bcs_store_dev', source: 'x' }));
@@ -150,11 +150,11 @@ ok(f.values.homeApps.items.length >= 4 && f.values.homeApps.items.every((t) => !
     eq(rowAction(row, null), 'install', 'BCS STORE DEV can be installed');
     eq([removable(Object.assign({}, row, { installed: '3.4.62', status: 'installed' }), null), removable(store, null)], [true, false], 'and removed from BCS STORE, which itself stays');
 }
-// BCS's own apps (bcs-asia/bcs-apps, like bcs-asia/app-store) sort above everyone else, and never show up as a
+// BCS's own apps (coffeexcoding-MY/TA, like coffeexcoding-MY/T) sort above everyone else, and never show up as a
 // source in the Sources list - only the GitHub repos a customer added themselves do
 {
     const st = fixture.state();
-    st.sources.push({ id: 'bcs-apps', type: 'github', label: 'bcs-asia/bcs-apps', builtin: false, usb: false, channel: 'releases',
+    st.sources.push({ id: 'bcs-apps', type: 'github', label: 'coffeexcoding-MY/TA', builtin: false, usb: false, channel: 'releases',
         status: 'ok', error: null, auth: null, checkedAt: 1, components: 1 });
     st.components.push(Object.assign({}, st.components.find((c) => c.id === 'bcs_store'),
         { id: 'bcs_youtube', title: 'YouTube', version: '1.0.3', installed: null, status: 'available', source: 'bcs-apps' }));
@@ -162,23 +162,23 @@ ok(f.values.homeApps.items.length >= 4 && f.values.homeApps.items.every((t) => !
     eq(g.values.grid.items.map((c) => c.id), ['bcs_youtube', 'bcs_store'], 'BCS YouTube is in BCS\'s half of Apps');
     const s = frame(fixture.model({ tab: 'sources' }, st), { textScale: 1, focus: 0, scroll: {} });
     const sLabels = s.items.map((i) => i.label);
-    ok(sLabels.every((l) => l !== 'bcs-asia/app-store' && l !== 'bcs-asia/bcs-apps'), 'neither BCS source is listed on the Sources tab');
+    ok(sLabels.every((l) => l !== 'coffeexcoding-MY/T' && l !== 'coffeexcoding-MY/TA'), 'neither BCS source is listed on the Sources tab');
 }
 // 3.4.31: BCS YouTube as the Store now actually adds it, a direct release-asset URL (one per head unit) rather than a
 // github/releases source - its https source is hidden and its apps pinned to the top the same way
 {
     const st = fixture.state();
-    st.sources.push({ id: 'bcs-apps-id7', type: 'https', label: 'https://github.com/bcs-asia/bcs-apps/releases/download/id7/catalog.json',
+    st.sources.push({ id: 'bcs-apps-id7', type: 'https', label: 'https://github.com/coffeexcoding-MY/TA/releases/download/id7/catalog.json',
         builtin: false, usb: false, status: 'ok', error: null, auth: null, checkedAt: 1, components: 1 });
     st.components.push(Object.assign({}, st.components.find((c) => c.id === 'bcs_store'),
         { id: 'bcs_youtube', title: 'YouTube', version: '1.0.3', installed: null, status: 'available', source: 'bcs-apps-id7' }));
     const g = frame(fixture.model({ tab: 'store' }, st), { textScale: 1, focus: 0, scroll: {} });
     eq(g.values.grid.items.map((c) => c.id), ['bcs_youtube', 'bcs_store'], 'BCS YouTube is in BCS\'s half of Apps');
     const s = frame(fixture.model({ tab: 'sources' }, st), { textScale: 1, focus: 0, scroll: {} });
-    ok(s.items.every((i) => i.label !== 'https://github.com/bcs-asia/bcs-apps/releases/download/id7/catalog.json'), 'the release-asset URL is not listed on the Sources tab either');
+    ok(s.items.every((i) => i.label !== 'https://github.com/coffeexcoding-MY/TA/releases/download/id7/catalog.json'), 'the release-asset URL is not listed on the Sources tab either');
 }
 {
-    // a USB stick marked as a copy of bcs-asia/app-store offers BCS Store in the USB tab (its row's source is the stick)
+    // a USB stick marked as a copy of coffeexcoding-MY/T offers BCS Store in the USB tab (its row's source is the stick)
     const st = fixture.state();
     st.components = st.components.map((c) => (c.id === 'bcs_store' ? Object.assign({}, c, { source: 'usb:STICK', version: '9.9.9', status: 'update' }) : c));
     const g = frame(fixture.model({ tab: 'usb' }, st), { textScale: 1, focus: 0, scroll: {} });
@@ -264,7 +264,7 @@ eq(f.items[1].act, { do: 'open', page: { name: 'confirm', kind: 'remove', id: 'g
 eq(text(frame(fixture.model({ stack: [{ name: 'main' }, { name: 'app', id: 'bcs_store' }] }), { textScale: 1, focus: 0, scroll: {} }), 'author'), '', 'BCS Store\'s own page names no source');
 {
     const stYt = Object.assign(fixture.state(), {});
-    stYt.sources.push({ id: 'bcs-apps', type: 'github', label: 'bcs-asia/bcs-apps', builtin: false, usb: false, channel: 'releases',
+    stYt.sources.push({ id: 'bcs-apps', type: 'github', label: 'coffeexcoding-MY/TA', builtin: false, usb: false, channel: 'releases',
         status: 'ok', error: null, auth: null, checkedAt: 1, components: 1 });
     stYt.components.push(Object.assign({}, stYt.components.find((c) => c.id === 'bcs_store'),
         { id: 'bcs_youtube', title: 'YouTube', version: '1.0.3', installed: null, status: 'available', source: 'bcs-apps' }));

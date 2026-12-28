@@ -11,7 +11,7 @@ const { makeDir } = require('./bcs_fs.js');
 const net = require('./bcs_net.js');
 const png = require('./kit_png.js');
 
-const BASE = 'https://raw.githubusercontent.com/bcs-asia/app-store/main/announcements/';
+const BASE = 'https://raw.githubusercontent.com/coffeexcoding-MY/T/main/announcements/';
 const MAX_ITEMS = 30;
 const MAX_IMAGE = 700 * 1024;
 const ID = /^[A-Za-z0-9._-]{1,80}$/;

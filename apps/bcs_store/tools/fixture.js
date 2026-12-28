@@ -25,7 +25,7 @@ function state() {
         sources: [
             { id: 'mgu-store', type: 'github', label: 'robertnisipeanu/mgu-store', builtin: true, usb: false, channel: 'releases',
                 status: 'ok', error: null, auth: { kind: 'github', token: '3f9a01c2', login: 'robertn' }, checkedAt: 1, components: 6 },
-            { id: 'bcs-asia', type: 'github', label: 'bcs-asia/app-store', builtin: false, usb: false, channel: 'releases',
+            { id: 'bcs-asia', type: 'github', label: 'coffeexcoding-MY/T', builtin: false, usb: false, channel: 'releases',
                 status: 'ok', error: null, auth: null, checkedAt: 1, components: 1 },
             { id: 'idrive7-apps', type: 'github', label: 'cauliflower/idrive7-apps', builtin: false, usb: false, channel: 'branch:main',
                 status: 'ok', error: null, auth: null, checkedAt: 1, components: 4 },

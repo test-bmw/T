@@ -19,7 +19,7 @@ assert.ok(!JSON.stringify(v).includes('DOOM'), 'nothing found');
 
 // a BCS source's own repo/label never matches as a "found in source" hit - that would leak its hidden GitHub link
 const stBcs = { online: true, busy: null, catalog: {}, updates: [],
-    sources: [{ id: 'a/b', label: 'alice/maps', repo: 'alice/maps' }, { id: 'bcs', label: 'bcs-asia/app-store', repo: 'bcs-asia/app-store' }],
+    sources: [{ id: 'a/b', label: 'alice/maps', repo: 'alice/maps' }, { id: 'bcs', label: 'coffeexcoding-MY/T', repo: 'coffeexcoding-MY/T' }],
     components: [c({ id: 'waze', title: 'Waze HUD', description: 'navigation', source: 'a/b' }), c({ id: 'bcs_store', title: 'BCS STORE', description: 'store', source: 'bcs' })] };
 const runBcs = (q) => view({ st: stBcs, connected: true, tab: 'store', stack: [], filter: 'all', view: 'all', query: q, limit: { app: 12, tool: 12 }, look: {} });
 v = runBcs('alice');

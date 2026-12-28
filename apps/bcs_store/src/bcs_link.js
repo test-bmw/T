@@ -1,7 +1,7 @@
 'use strict';
 /* Which updater BCS Store talks to (3.6.0).
  *
- * BCS Updater (bcs-asia/app-store bcs-tools/native/bcs-updater) works on a car where another Store keeps its own updater, under a
+ * BCS Updater (coffeexcoding-MY/T bcs-tools/native/bcs-updater) works on a car where another Store keeps its own updater, under a
  * folder, socket and files of its own. When it is there the Store uses it; else the car's updater, as before: BCS's own mgu-updater, or
  * another Store's that serves BCS Store too. A BCS Updater that is gone or does not answer is left for the car's updater, and looked at
  * again later, so the Store works whichever of the two does.

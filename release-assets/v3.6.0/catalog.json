@@ -11,7 +11,7 @@
         "name": "bcs_store@3.6.0.tgz",
         "size": 4887680,
         "sha256": "e8f35ef1c3e455ace6553bb25e866bb1cbd1bdbbb10dd192a8a80fd9e9b3ae53",
-        "url": "https://github.com/bcs-asia/app-store/releases/download/v3.6.0/bcs_store@3.6.0.tgz"
+        "url": "https://github.com/coffeexcoding-MY/T/releases/download/v3.6.0/bcs_store@3.6.0.tgz"
       },
       "build": "unit",
       "requires": {
@@ -45,7 +45,7 @@
         "name": "bcs-tools@1.1.0.tgz",
         "size": 8452996,
         "sha256": "ccd7c9bfd7a7d2c434b503c011d5c6b5cf15feaa98be76c547f9bf30b77ce00d",
-        "url": "https://github.com/bcs-asia/app-store/releases/download/v3.6.0/bcs-tools@1.1.0.tgz"
+        "url": "https://github.com/coffeexcoding-MY/T/releases/download/v3.6.0/bcs-tools@1.1.0.tgz"
       }
     }
   ]

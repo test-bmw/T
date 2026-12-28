@@ -90,7 +90,7 @@ function updaterKind(st) {
 /* BCS's versions of the tools a car already has, from the catalog BCS's updater has built in: the ids still to be installed. Rows
  * the updater offers no update for are left alone, and so is a tool the car does not have. */
 const OWN_TOOLS = ['app-privacy', 'mgu-python', 'mgu-render', 'mgu-uplink'];
-const OWN_CATALOG = 'https://github.com/bcs-asia/app-store/releases/download/tools/catalog.json';
+const OWN_CATALOG = 'https://github.com/coffeexcoding-MY/T/releases/download/tools/catalog.json';
 function ownToolsDue(st) {
     if (updaterKind(st) !== 'own' || !Array.isArray(st.sources)) {
         return [];

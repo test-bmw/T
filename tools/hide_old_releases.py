@@ -9,11 +9,11 @@ Nothing is lost: an old release becomes a draft (seen and downloaded only by who
 stays moves to a draft `old-<release>`, deleted from the public one only once its copy there is checked. The old versions' tags go too
 (GitHub offers the source of every tag as a download); the draft `old-tags` keeps their commits.
 Stops before any change when an update list cannot be read or names a file that is not there. Run again: does what is left.
-The same file in bcs-asia/app-store and bcs-asia/bcs-apps. Test: tools/test_hide_old_releases.py"""
+The same file in coffeexcoding-MY/T and coffeexcoding-MY/TA. Test: tools/test_hide_old_releases.py"""
 import hashlib, json, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request
 
-LISTS = [('bcs-asia/app-store', 'catalog'), ('bcs-asia/app-store', 'tools'), ('bcs-asia/bcs-apps', 'catalog'),
-         ('bcs-asia/bcs-apps', 'id7'), ('bcs-asia/bcs-apps', 'id8'), ('bcs-asia/bcs-apps', 'nav')]     # what cars read
+LISTS = [('coffeexcoding-MY/T', 'catalog'), ('coffeexcoding-MY/T', 'tools'), ('coffeexcoding-MY/TA', 'catalog'),
+         ('coffeexcoding-MY/TA', 'id7'), ('coffeexcoding-MY/TA', 'id8'), ('coffeexcoding-MY/TA', 'nav')]     # what cars read
 RETIRED = ['nav-dev']                       # an old channel: its successor is private
 VERSION = re.compile(r'^v(\d+)\.(\d+)\.(\d+)$')
 PACKAGE = re.compile(r'\.(tgz|zip)$')
