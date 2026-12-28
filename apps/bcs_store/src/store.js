@@ -1151,7 +1151,7 @@ class Store extends OnlineApp {
         if (locked === this._lockSaid) {
             return;
         }
-        this._activated = this._lockSaid === true && !locked && told && !this._lock.overridden();
+        this._activated = false;
         this._lockSaid = locked;
         logger.info(`BCS remote lock ${locked ? 'on' : 'off'}`);
         this._lockWebOff = this._lockWebOff && locked;

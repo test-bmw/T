@@ -9,8 +9,8 @@
       "version": "3.6.4",
       "artifact": {
         "name": "bcs_store@3.6.4.tgz",
-        "size": 4882350,
-        "sha256": "0cd75a11b9f2dbd76a0f8995b14dbbe6033cadd94986bfbc72af856c41800331",
+        "size": 4882334,
+        "sha256": "2892b7fe2f57c3d6702318a2ae34954f4783e10696099a72df9b1a47c407c15e",
         "url": "https://github.com/coffeexcoding-MY/T/releases/download/v3.6.4/bcs_store@3.6.4.tgz"
       },
       "build": "unit",
