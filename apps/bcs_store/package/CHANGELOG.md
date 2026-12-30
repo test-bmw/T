@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.6.5
+
+- Updates come from test-bmw/T and test-bmw/TA.
+- Fixed garbled characters on the Store's screens.
+
 ## 3.6.4
 
 - BCS CLUSTER: a new line on its card and Home's banner, and a clearer text on its page.

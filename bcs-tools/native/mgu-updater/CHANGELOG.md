@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 10.0.3
+
+- The tools catalog (`builtin_url`) is read from test-bmw/T. The program itself is that of 10.0.2.
+
 ## 10.0.2
 
 - The same source also gives BCS Updater (`native/bcs-updater`), which works beside another Store's updater. In this one nothing changes, but that its own uids are never ones BCS Updater uses.
