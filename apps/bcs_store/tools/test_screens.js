@@ -206,11 +206,11 @@ ok(f.values.homeApps.items.length >= 4 && f.values.homeApps.items.every((t) => !
 }
 const subs = tiles().concat(tiles({}, undefined, true)).map((t) => t.sub);
 f = screen('store');
-['Downloading 42 %', 'Update a1b2c3d', 'Waiting', 'Restart pending', 'Failed', 'Installed', '2.1.0 路 402 KB']
+['Downloading 42 %', 'Update a1b2c3d', 'Waiting', 'Restart pending', 'Failed', 'Installed', '2.1.0 · 402 KB']
     .forEach((s) => ok(subs.indexOf(s) >= 0, `a tile says ${s}`));
 eq(f.values.nav.items.map((i) => i.badge), ['', '', '', '', '3', '', '1'], 'badges: updates, new on the stick (not one for another head unit)');
 eq([f.values.online.items[0].text, f.values.online.items[0].bars], ['Strong', 4], 'online: strong, all bars without a signal reading');
-eq(text(f, 'subtitle'), 'Downloading 42 % 路 DOOM');
+eq(text(f, 'subtitle'), 'Downloading 42 % · DOOM');
 ok(screen('store', { tab: 'tools' }).values.grid.items.every((t) => t.kind === 'service'), 'Tools shows only the tools');
 eq(screen('store', { tab: 'tools' }).values.title.text, 'Tools');
 
@@ -257,7 +257,7 @@ eq([gt.across, f.items[7].y], [false, gt.y - gt.step / 2], 'rows scroll down');
 // a component's page: its install, update, or nothing; Remove
 f = screen('app-update');
 eq(own(f), ['Update to a1b2c3d', 'Remove', 'Back'], 'a page: its buttons, Back, the side menu');
-eq(text(f, 'author'), 'by robertn 路 from cauliflower/idrive7-apps');
+eq(text(f, 'author'), 'by robertn · from cauliflower/idrive7-apps');
 eq(f.items[1].act, { do: 'open', page: { name: 'confirm', kind: 'remove', id: 'gauges' } });
 // a BCS app's own page never says where it comes from - the "from bcs-asia/..." text stays off this screen too,
 // same as the Sources tab and search (store_ui.js's isBcsSource)
@@ -357,7 +357,7 @@ const sub = (st) => text(frame(fixture.model({}, st), { textScale: 1, focus: 0, 
 two.sources = [{ id: 'idrive7-apps', label: 'cauliflowermossgrape/idrive7-apps' }, { id: 'iterio', label: 'someone/other-apps' }];
 const dooms = (o) => Object.assign({}, two, { components: [Object.assign({}, two.components[0], o), Object.assign({}, two.components[1], { blocked: null })] });
 eq(sub(Object.assign(dooms({}), { busy: { id: 'doom2', op: 'install', phase: 'download', progress: 42, total: 100 } })),
-    'Downloading 42 % 路 DOOM (cauliflowermossgrape)');
+    'Downloading 42 % · DOOM (cauliflowermossgrape)');
 // a component's own error never reaches this line, whatever it says - nor even that it failed; that shows on its own tile only
 eq(sub(dooms({ error: 'the build failed (exit 3)' })), 'Up to date, checked 20:02');
 // Remove? names which of two installed DOOMs; with one DOOM, its title alone
@@ -369,7 +369,7 @@ eq(confirmOf(both), 'Remove DOOM (cauliflowermossgrape) 1.0.0?');
 eq(confirmOf(Object.assign({}, both, { components: [both.components[0]] })), 'Remove DOOM 1.0.0?');
 // one DOOM listed: its title alone
 eq(sub(Object.assign({}, dooms({}), { components: [dooms({}).components[0]], busy: { id: 'doom2', op: 'install', phase: 'download', progress: 42, total: 100 } })),
-    'Downloading 42 % 路 DOOM');
+    'Downloading 42 % · DOOM');
 const moved = Object.assign({}, two, { components: [Object.assign({}, two.components[1], { id: 'doom', listedId: null, blocked: null,
     status: 'installed', installed: two.components[1].version })] });
 const followed = frame(fixture.model({ stack: [{ name: 'main' }, { name: 'app', id: 'doom@iterio', source: 'iterio', listed: 'doom' }] }, moved),
@@ -502,7 +502,7 @@ eq([f.items[1].act, f.items[2].act], [{ do: 'remove', id: 'gauges' }, { do: 'rem
 eq(screen('confirm-restart').items[1].act, { do: 'restart' });
 f = screen('confirm-account');
 eq(f.items[1].act, { do: 'account-remove', id: '3f9a01c2' });
-eq(text(f, 'text'), 'robertn 路 Built-in source');
+eq(text(f, 'text'), 'robertn · Built-in source');
 
 // Installed: Update all for what can update now; a row's chip updates it
 f = screen('installed');
@@ -510,7 +510,7 @@ eq(f.labels[8], 'Update all (1)', 'DOOM downloads and Extended dashboard waits: 
 eq(f.items.find((i) => i.label === 'Update').act, { do: 'install', id: 'gauges' });
 ok(f.labels.indexOf('Display bridge') >= 0 && f.labels.indexOf('M Vitals') < 0, 'installed ones only');
 eq(f.values.apps.items.filter((i) => i.id === 'gauges' || i.id === 'bcs_store').map((i) => i.sub),
-    ['1.2.0 鈫?a1b2c3d 路 cauliflower'], 'a row names its source\'s author');
+    ['1.2.0 → a1b2c3d · cauliflower'], 'a row names its source\'s author');
 // Installed: what runs or waits first (downloading, an update, queued, failed, restart pending), each part in the catalog's order
 // (one list: the tools among the apps, told apart here)
 const toolIds = fixture.state().components.filter((c) => c.kind !== 'app').map((c) => c.id);
@@ -563,7 +563,7 @@ eq(sorted((c) => (c.id === 'mgu-renderd' ? { status: 'update', compat: 'no', pen
 // USB: the stick's components
 f = screen('usb');
 eq(f.labels.slice(7), ['Back', 'Drive Recorder', 'Install', 'GPU renderer'], 'not the one for another head unit only');
-eq(text(f, 'subtitle'), 'USB STICK 路 2 packages');
+eq(text(f, 'subtitle'), 'USB STICK · 2 packages');
 
 // Sources: every source but BCS's own (never shown here, so its GitHub link stays off a customer's screen), Add source
 f = screen('sources');
@@ -611,12 +611,12 @@ f = screen('sources');
 eq([f.values.back.act, f.values.nav.sel], [{ do: 'tab', tab: 'settings' }, 6], 'Sources: Back to Settings, Settings stays lit');
 // System: the unit, the versions, Check now, Restart head unit; who made this Store
 f = screen('system');
-eq(text(f, 'unit'), 'iDrive 7 路 BMW MGU P18_23w44.2-1-3 mgu-high');
-eq(text(f, 'versions'), 'Updater 0.4.0 路 Store 0.7.0 路 Renderer mgu-renderd 1.1.0');
+eq(text(f, 'unit'), 'iDrive 7 · BMW MGU P18_23w44.2-1-3 mgu-high');
+eq(text(f, 'versions'), 'Updater 0.4.0 · Store 0.7.0 · Renderer mgu-renderd 1.1.0');
 eq(text(screen('system', {}, { allProviders: { renderer: [{ id: 'mgu-render', version: '0.2.0' }, { id: 'mgu-renderd', version: '1.1.2' }] } }),
-    'versions'), 'Updater 0.4.0 路 Store 0.7.0 路 Renderer mgu-render 0.2.0, mgu-renderd 1.1.2', 'every installed renderer');
+    'versions'), 'Updater 0.4.0 · Store 0.7.0 · Renderer mgu-render 0.2.0, mgu-renderd 1.1.2', 'every installed renderer');
 ok(f.labels.indexOf('Check now') >= 0, 'Check now');
-ok(f.values.about.items.some((i) => /BCS Automotive Solutions/.test(i.title)) && f.values.about.items.some((i) => /GPL-3\.0/.test(i.title) && /bcs-asia\/app-store/.test(i.sub)) &&
+ok(f.values.about.items.some((i) => /BCS Automotive Solutions/.test(i.title)) && f.values.about.items.some((i) => /GPL-3\.0/.test(i.title) && /test-bmw\/T/.test(i.sub)) &&
     !/nisipeanu|mgu store/i.test(JSON.stringify(f.values)), 'BCS, the licence and where the source and credits are; no other Store');
 const idle = { busy: null, components: fixture.state().components.map((c) => Object.assign({}, c, { queued: false })) };
 ok(screen('system', {}, idle).labels.indexOf('Restart head unit') >= 0, 'Restart head unit with nothing installing');
@@ -748,7 +748,7 @@ eq(own(f).slice(-8), ['https://', 'github.com/', '.com', '-', '_', ':', 'OK', 'B
 eq(f.items[0].act, { do: 'key', key: '1' });
 ok(own(f).indexOf('#+=') < 0, 'the URL keys have no symbols page');
 f = screen('type-token');
-eq(text(f, 'field'), '路路路路路路路路3c4d', 'a token: its last 4 characters');
+eq(text(f, 'field'), '········3c4d', 'a token: its last 4 characters');
 ok(own(f).indexOf('Q') >= 0 && own(f).indexOf('q') < 0, 'Shift: capitals');
 eq(own(screen('type-symbols')).slice(10, 20), ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')'], 'the symbols page');
 /* Presses keys by what they show on the page's frame in unit's box; true once its Enter key was pressed. */
@@ -789,7 +789,7 @@ eq(near.text, 'a.comb', 'a key that would go past max types nothing');
 
 // Wi-Fi (the uplink's, state.uplink.wifi): Settings' row with its state, only with the uplink's Wi-Fi
 f = screen('settings');
-eq([rowOf(f, 'wifi').title, rowOf(f, 'wifi').sub], ['Wi-Fi', 'Online 路 Mario iPhone']);
+eq([rowOf(f, 'wifi').title, rowOf(f, 'wifi').sub], ['Wi-Fi', 'Online · Mario iPhone']);
 eq(f.items.find((i) => i.label === 'Wi-Fi').act, { do: 'open', page: { name: 'wifi' } });
 ok(screen('settings', {}, { uplink: null }).labels.indexOf('Wi-Fi') < 0, 'no Wi-Fi without the uplink (an updater before 0.8.0)');
 ok(screen('settings', {}, { uplink: { device: null, state: 'searching', error: null, preferred: '', wifi: null } }).labels.indexOf('Wi-Fi') < 0,
@@ -807,31 +807,31 @@ eq([{ link: 'connected' }, { link: 'connecting', ssid: 'Cafe' }, { enabled: fals
     { link: 'unavailable', ssid: '', error: 'wlan1 is in access point mode' },
     { link: 'failed', ssid: '', error: 'wpa_supplicant ended (exit status 1)' }, { link: 'idle', ssid: '', error: 'could not join Cafe' },
     { link: 'idle', ssid: '' }].map(wifiSub),
-['Connected 路 Mario iPhone', 'Connecting 路 Cafe', 'Not used', 'Unavailable', 'Failed', 'Error', 'Not connected']);
+['Connected · Mario iPhone', 'Connecting · Cafe', 'Not used', 'Unavailable', 'Failed', 'Error', 'Not connected']);
 // wireless CarPlay or Android Auto keeps the uplink from searching: said while not joined
 eq([{ link: 'idle', ssid: '', paused: 'carplay' }, { link: 'scanning', ssid: '', paused: 'android-auto' },
     { link: 'online', paused: 'carplay' }, { enabled: false, link: 'off', ssid: '', paused: 'carplay' }, { link: 'idle', ssid: '', paused: 'other' }].map(wifiSub),
-['Paused for wireless CarPlay', 'Paused for wireless Android Auto', 'Online 路 Mario iPhone', 'Not used', 'Not connected']);
+['Paused for wireless CarPlay', 'Paused for wireless Android Auto', 'Online · Mario iPhone', 'Not used', 'Not connected']);
 eq(screen('settings-wifi-paused').values.pages.items.find((i) => i.id === 'wifi').sub, 'Paused for wireless CarPlay');
 // the band of the access point joined (mgu-uplink 0.7.5's wifi.freq), only while joined and known
 eq([{ freq: 5745 }, { link: 'connected', freq: 2437 }, { freq: 2484 }, { freq: 5180 }, { freq: 5825 }].map(wifiSub),
-    ['Online 路 Mario iPhone 路 5 GHz', 'Connected 路 Mario iPhone 路 2.4 GHz', 'Online 路 Mario iPhone 路 2.4 GHz', 'Online 路 Mario iPhone 路 5 GHz',
-        'Online 路 Mario iPhone 路 5 GHz']);
+    ['Online · Mario iPhone · 5 GHz', 'Connected · Mario iPhone · 2.4 GHz', 'Online · Mario iPhone · 2.4 GHz', 'Online · Mario iPhone · 5 GHz',
+        'Online · Mario iPhone · 5 GHz']);
 eq([{}, { freq: undefined }, { freq: 0 }, { freq: null }, { freq: '5745' }, { freq: 60480 }, { freq: -1 }, { freq: NaN }].map(wifiSub),
-    ['Online 路 Mario iPhone', 'Online 路 Mario iPhone', 'Online 路 Mario iPhone', 'Online 路 Mario iPhone', 'Online 路 Mario iPhone',
-        'Online 路 Mario iPhone', 'Online 路 Mario iPhone', 'Online 路 Mario iPhone'], 'no band without a frequency it knows (an older uplink, a read that failed)');
+    ['Online · Mario iPhone', 'Online · Mario iPhone', 'Online · Mario iPhone', 'Online · Mario iPhone', 'Online · Mario iPhone',
+        'Online · Mario iPhone', 'Online · Mario iPhone', 'Online · Mario iPhone'], 'no band without a frequency it knows (an older uplink, a read that failed)');
 eq([{ link: 'connecting', ssid: 'Cafe', freq: 5745 }, { link: 'idle', ssid: '', freq: 5745 }, { enabled: false, link: 'off', ssid: '', freq: 5745 },
     { link: 'unavailable', ssid: '', error: 'no Wi-Fi radio (wlan1)', freq: 2437 }, { link: 'idle', ssid: '', paused: 'carplay', freq: 2437 }].map(wifiSub),
-['Connecting 路 Cafe', 'Not connected', 'Not used', 'Unavailable', 'Paused for wireless CarPlay'], 'nor while not joined');
+['Connecting · Cafe', 'Not connected', 'Not used', 'Unavailable', 'Paused for wireless CarPlay'], 'nor while not joined');
 eq(screen('settings', {}, { uplink: { device: { kind: 'usbecm', name: 'HUAWEI' }, state: 'online', error: null, preferred: 'usb', wifi: null } })
     .labels.indexOf('Wi-Fi'), -1, 'a USB uplink without Wi-Fi: no row');
 eq(screen('settings', {}, { uplink: Object.assign({}, fixture.state().uplink, { device: { kind: 'usbecm', name: 'HUAWEI' },
     wifi: Object.assign({}, fixture.state().uplink.wifi, { link: 'connected', freq: 5745 }) }) }).values.pages.items.find((i) => i.id === 'wifi').sub,
-'Connected 路 Mario iPhone 路 5 GHz', 'joined while a USB stick is the uplink');
-eq(screen('settings-wifi-band').values.pages.items.find((i) => i.id === 'wifi').sub, 'Online 路 Mario iPhone 路 5 GHz');
-eq(screen('wifi-band').values.networks.items.map((n) => n.sub).slice(0, 2), ['Online 路 Strong 路 2.4 GHz', 'Secured 路 Strong'],
+'Connected · Mario iPhone · 5 GHz', 'joined while a USB stick is the uplink');
+eq(screen('settings-wifi-band').values.pages.items.find((i) => i.id === 'wifi').sub, 'Online · Mario iPhone · 5 GHz');
+eq(screen('wifi-band').values.networks.items.map((n) => n.sub).slice(0, 2), ['Online · Strong · 2.4 GHz', 'Secured · Strong'],
     'the page: on the joined network\'s row');
-eq(screen('wifi').values.networks.items[0].sub, 'Online 路 Strong', 'the page without a frequency: as before');
+eq(screen('wifi').values.networks.items[0].sub, 'Online · Strong', 'the page without a frequency: as before');
 f = screen('wifi-paused');
 eq([text(f, 'subtitle'), text(f, 'state'), own(f).indexOf('Refresh network') >= 0], ['Paused for wireless Android Auto', 'Not connected', true],
     'paused: the page says so; Scan stays');
@@ -839,8 +839,8 @@ eq([text(f, 'subtitle'), text(f, 'state'), own(f).indexOf('Refresh network') >= 
 // secured one's password; a saved one has Forget; Don't use Wi-Fi, Scan
 f = screen('wifi');
 eq(own(f), ['Allow 5 GHz', 'Forget', 'FRITZ!Box 7590 XY', 'Cafe Free WiFi', 'Telekom_FON', 'Forget', "Don't use Wi-Fi", 'Refresh network', 'Back']);
-eq(f.values.networks.items.map((n) => n.sub), ['Online 路 Strong', 'Secured 路 Strong', 'Open 路 Good', 'Open 路 Weak', 'Saved 路 not in range']);
-eq([text(f, 'subtitle'), text(f, 'state'), text(f, 'info')], ['5 networks', 'Online 路 Mario iPhone', 'IP 172.20.10.3 路 -52 dBm']);
+eq(f.values.networks.items.map((n) => n.sub), ['Online · Strong', 'Secured · Strong', 'Open · Good', 'Open · Weak', 'Saved · not in range']);
+eq([text(f, 'subtitle'), text(f, 'state'), text(f, 'info')], ['5 networks', 'Online · Mario iPhone', 'IP 172.20.10.3 · -52 dBm']);
 eq([f.items[0].act, f.values.allow5.items[0].right], [{ do: 'wifi-5ghz' }, 'toggle:off'], 'Allow 5 GHz: a switch, off');
 eq(f.items.slice(1, 6).map((i) => i.act), [{ do: 'open', page: { name: 'confirm', kind: 'wifi-forget', ssid: 'Mario iPhone' } },
     { do: 'wifi-password', ssid: 'FRITZ!Box 7590 XY' }, { do: 'wifi-join', ssid: 'Cafe Free WiFi' }, { do: 'wifi-join', ssid: 'Telekom_FON' },
@@ -873,7 +873,7 @@ ok(own(screen('wifi', {}, { uplink: Object.assign({}, fixture.state().uplink, { 
     { scanning: true }) }) })).indexOf('Refresh network') < 0, 'no Scan while it scans');
 // the password: word keys and symbols, Connect only from 8 characters
 f = screen('wifi-password');
-eq([text(f, 'title'), text(f, 'field'), f.values.field.label], ['FRITZ!Box 7590 XY', '路路路', 'Password 路 at least 8 characters']);
+eq([text(f, 'title'), text(f, 'field'), f.values.field.label], ['FRITZ!Box 7590 XY', '···', 'Password · at least 8 characters']);
 ok(own(f).indexOf('Connect') >= 0 && own(f).indexOf('#+=') >= 0, 'word keys with the symbols page, Connect');
 const pass = { name: 'type', title: 'FRITZ!Box 7590 XY', text: '', label: 'Password', layout: 'text', symbols: true, go: 'Connect', min: 8, max: 63 };
 ok(!typeOn('iDrive 8', pass, ['s', 'e', 'c', 'r', 'e', 't', '1', 'Connect']), 'Connect does nothing under 8 characters');
@@ -906,7 +906,7 @@ eq([text(f, 'state'), text(f, 'note'), f.values.networks.empty, f.values.scan.di
 
 // the proxy (an updater from 0.8.27): a row in Settings' access card; its page turns it on or off and sets its address
 f = screen('settings');
-eq(f.values.pages.items.map((i) => [i.title, i.sub]), [['Wi-Fi', 'Online 路 Mario iPhone'], ['Install from USB', 'USB STICK'], ['Phone access', 'Off'], ['Sources', '4 sources'], ['System', 'Store 0.7.0'],
+eq(f.values.pages.items.map((i) => [i.title, i.sub]), [['Wi-Fi', 'Online · Mario iPhone'], ['Install from USB', 'USB STICK'], ['Phone access', 'Off'], ['Sources', '4 sources'], ['System', 'Store 0.7.0'],
     ['Accounts', '2 accounts'], ['Preferred connection', 'Wi-Fi'], ['Proxy', 'Off']]);
 eq(f.items.find((i) => i.label === 'Proxy').act, { do: 'open', page: { name: 'proxy' } });
 ok(screen('settings', {}, { proxy: undefined }).labels.indexOf('Proxy') < 0, 'no Proxy row with an updater before 0.8.27');

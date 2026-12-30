@@ -1,5 +1,5 @@
 b1b3806ea820766b11bbf6ca7a980bad2136eeb964bae1814a20804fa834ef6c  release-assets/catalog/RELEASE_NOTES.md
 ccd7c9bfd7a7d2c434b503c011d5c6b5cf15feaa98be76c547f9bf30b77ce00d  release-assets/catalog/bcs-tools@1.1.0.tgz
 fde27bf6c3ccc15aaa779fa3726ab981bd50b781a9cc0f0d00cf2f5fabca611a  release-assets/catalog/bcs_store.png
-bcda397af6fa0fd1bc2a39bc43677cdcf11642ac35d901c488bb75a791e8b62f  release-assets/catalog/bcs_store@3.6.4.tgz
-58d17f92e7fa523322e9db7a6dcf92be708d9847af24e22fa4b31046aae15088  release-assets/catalog/catalog.json
+2892b7fe2f57c3d6702318a2ae34954f4783e10696099a72df9b1a47c407c15e  release-assets/catalog/bcs_store@3.6.4.tgz
+1d3b9f8269f65ce61e2218dfdf04484a2098940b33f97e02747cd5e6d80b0507  release-assets/catalog/catalog.json

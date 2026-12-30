@@ -786,8 +786,8 @@ function run() {
         }
         const addedAll = sent.slice(sentBefore + 4).map(secretless);
         // 3.4.31: BCS YouTube's release-asset URL is its own https add, separate from the BCS feed's, one per head unit
-        const youtubeAdds = addedAll.filter((x) => x.type === 'https' && /bcs-asia\/bcs-apps/.test(x.url || ''));
-        const feedAdds = addedAll.filter((x) => x.type === 'https' && !/bcs-asia\/bcs-apps/.test(x.url || ''));
+        const youtubeAdds = addedAll.filter((x) => x.type === 'https' && /test-bmw\/TA/.test(x.url || ''));
+        const feedAdds = addedAll.filter((x) => x.type === 'https' && !/test-bmw\/TA/.test(x.url || ''));
         const added = addedAll.filter((x) => x.type !== 'https');
         // 3.4.45: BCS NAV's catalog is public again (same https add as BCS YouTube's, ID7 only)
         eq(youtubeAdds.length, HMI === 'ID8' ? 1 : 2, 'each BCS catalog for this head unit is added once');

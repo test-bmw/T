@@ -289,7 +289,7 @@ function tileState(c, busy) {
         return { sub: tr("Needs setup"), subColor: AMBER, badge: 'installed', progress: -1 };
     }
     if (c.status === 'available') {
-        return { sub: [c.version, size(c.size)].filter(Boolean).join(' 路 '), subColor: DIM, badge: '', progress: -1 };
+        return { sub: [c.version, size(c.size)].filter(Boolean).join(' · '), subColor: DIM, badge: '', progress: -1 };
     }
     if (c.pendingReboot) {
         return { sub: tr("Restart pending"), subColor: AMBER, badge: 'installed', progress: -1 };
@@ -318,7 +318,7 @@ function tile(m, c, busy) {
     // the head units it supports (none stated: both); shown in the state's place while there is no state to tell (idle)
     t.hmi = hmiNames(c.mguHmi && c.mguHmi.length ? c.mguHmi : ['ID7', 'ID8']);
     t.tag = lineOf(c);
-    t.idle = c.status === 'available' && t.sub === [c.version, size(c.size)].filter(Boolean).join(' 路 ');
+    t.idle = c.status === 'available' && t.sub === [c.version, size(c.size)].filter(Boolean).join(' · ');
     return t;
 }
 
@@ -402,7 +402,7 @@ function headLine(m) {
     const busy = busyOf(m);
     const row_ = busy && find(comps(m), busy.id);
     if (row_) {
-        return { text: `${busy.phase === 'download' ? tr("Downloading {0} %", percent(busy)) : tr(PHASE[busy.phase] || 'Installing')} 路 ${named(m, row_)}`, color: BLUE };
+        return { text: `${busy.phase === 'download' ? tr("Downloading {0} %", percent(busy)) : tr(PHASE[busy.phase] || 'Installing')} · ${named(m, row_)}`, color: BLUE };
     }
     // the status line names a row as the tiles tell it apart
     const st = m.st && Object.assign({}, m.st, { components: m.st.components.map((c) => (listed(c) ? Object.assign({}, c, { title: named(m, c) }) : c)) });
@@ -472,7 +472,7 @@ function storeView(m, kind) {
         // (Leave safe mode's button takes its place on Apps, whose header has the two halves too; it is on Home)
         subtitle: terms.length ? { text: tr("{0} found", list.length), color: DIM } : !tool && (!m.connected || !safeModeOff(m).hidden) ? { text: '' } : trouble ? { text: trouble, color: AMBER } : headLine(m),
         online: { items: wifiChip(m) },
-        grid: { items: list.map((c) => { const t = tile(m, c, busy); const k = how.get(c); if (k === 'description') { t.tag = `${tr("Description")} 路 ${t.tag}`; } else if (k === 'source') { t.tag = sourceLabel((sources(m) || []).find((x) => x.id === c.source) || {}); } return t; }),
+        grid: { items: list.map((c) => { const t = tile(m, c, busy); const k = how.get(c); if (k === 'description') { t.tag = `${tr("Description")} · ${t.tag}`; } else if (k === 'source') { t.tag = sourceLabel((sources(m) || []).find((x) => x.id === c.source) || {}); } return t; }),
             more, moreAct: more ? { do: 'load-more', kind } : null, loading: more && !!(m.more && m.more.loading), spin: m.more ? m.more.spin | 0 : 0,
             empty: !m.connected ? (tool ? '' : headLine(m).text) : terms.length || tool || community ? tr("Nothing here")
                 // without the updater's key BCS's apps cannot be listed: what to do
@@ -559,7 +559,7 @@ function usbView(m) {
     return {
         title: { text: 'USB' },
         back: button('', { do: 'tab', tab: 'settings' }, { vicon: 'back', style: 'round', color: '#f4f7fb' }),
-        subtitle: { text: usb.length ? `${usb.map(sourceLabel).join(', ')} 路 ${plural(list.length, 'package')}` : '' },
+        subtitle: { text: usb.length ? `${usb.map(sourceLabel).join(', ')} · ${plural(list.length, 'package')}` : '' },
         grid: { items: list.map((c) => tile(m, c, busy)), empty: usb.length ? tr("Nothing here") : tr("No USB stick") }
     };
 }
@@ -568,7 +568,7 @@ function sourceRow(s) {
     const status = sourceState(s);
     const bad = [tr("Sign in"), tr("Error"), tr("Offline")].indexOf(status) >= 0;
     const line = [sourceChannel(s), sourceAccount(s), typeof s.components === 'number' ? plural(s.components, 'component') : '']
-        .filter(Boolean).join(' 路 ');
+        .filter(Boolean).join(' · ');
     return { id: s.id, title: sourceLabel(s), sub: bad || status === tr("Checking") ? status : line || status,
         subColor: bad ? AMBER : status === tr("Checking") ? BLUE : DIM, plain: true,
         vicon: bad ? 'warning' : s.usb ? 'usb' : s.auth ? 'lock' : 'unlock', iconColor: bad ? AMBER : GREEN,
@@ -599,7 +599,7 @@ function settingsView(m) {
     const w = wifiOf(m);
     if (w) {
         const s = wifiState(w);
-        row('wifi', 'Wi-Fi', pausedLine(w) || [s[0], bandOf(w)].filter(Boolean).join(' 路 '), 'wifi', { subColor: pausedLine(w) || s[1] !== AMBER ? DIM : AMBER });
+        row('wifi', 'Wi-Fi', pausedLine(w) || [s[0], bandOf(w)].filter(Boolean).join(' · '), 'wifi', { subColor: pausedLine(w) || s[1] !== AMBER ? DIM : AMBER });
     }
     const usb = (sources(m) || []).filter((s) => s.usb);
     if (m.connected) {
@@ -646,9 +646,9 @@ function systemView(m) {
     const info = (id, title, sub, vicon) => ({ id, title, sub, plain: true, vicon, iconColor: BLUE });
     return {
         note: { text: m.note || (restartFailed(m) || '') },
-        unit: { text: unit && unit.hmi ? [hmiNames([unit.hmi]), unit.firmware].filter(Boolean).join(' 路 ') : '' },
+        unit: { text: unit && unit.hmi ? [hmiNames([unit.hmi]), unit.firmware].filter(Boolean).join(' · ') : '' },
         versions: { text: [st && st.updater ? tr("Updater {0}", st.updater.version) : '', m.version ? tr("Store {0}", m.version) : '',
-            renderers.length ? tr("Renderer {0}", renderers.map((r) => `${r.id} ${r.version}`).join(', ')) : ''].filter(Boolean).join(' 路 ') },
+            renderers.length ? tr("Renderer {0}", renderers.map((r) => `${r.id} ${r.version}`).join(', ')) : ''].filter(Boolean).join(' · ') },
         checkNow: m.connected ? button(st.catalog && st.catalog.checking ? tr("Checking") : tr("Check now"), { do: 'check' },
             { vicon: 'refresh', style: 'outline', size: 26 }) : hidden,
         restart: canRestart(m) ? button(tr("Restart head unit"), { do: 'open', page: { name: 'confirm', kind: 'restart' } },
@@ -684,7 +684,7 @@ function appView(m, page) {
         art: Object.assign(iconOf(c), { art: baseId(c.id) === 'bcs_nav' ? 'map' : '' }),
         online: { items: wifiChip(m) },
         name: { text: named(m, c) },
-        author: { text: [c.author && tr("by {0}", c.author), c.source && !bcsSrc && tr("from {0}", src ? sourceLabel(src) : c.source)].filter(Boolean).join(' 路 ') },
+        author: { text: [c.author && tr("by {0}", c.author), c.source && !bcsSrc && tr("from {0}", src ? sourceLabel(src) : c.source)].filter(Boolean).join(' · ') },
         facts: { items: [{ text: tr("Version {0}", c.version) }, c.revision && { text: tr("Commit {0}", c.revision) }, c.size && { text: size(c.size) },
             // installed under another id than its source's
             c.listedId && !c.blocked && (c.installAs || c.id) !== c.listedId && { text: `Id ${c.installAs || c.id}` },
@@ -696,7 +696,7 @@ function appView(m, page) {
         // what an installed tool says is wrong (the updater's problem: mgu-render's page template)
         problem: { text: c.problem || failure(m, c, mine) },
         instLabel: { text: tr("Installed") },
-        instValue: { text: c.installed || '—' },
+        instValue: { text: c.installed || '–' },
         availLabel: { text: avail ? tr("Available") : '' },
         availValue: { text: avail ? target(c) : '', color: notForUnit(c) ? AMBER : c.status === 'update' ? UPD : 'text' }
     };
@@ -799,7 +799,7 @@ function confirmView(m, page) {
     } else if (page.kind === 'account-remove') {
         const t = find(tokens(m), page.id);
         title = tr("Remove account?");
-        line = t ? [tokenLabel(t), tokenSources(t, sources(m))].filter(Boolean).join(' 路 ') : page.id;
+        line = t ? [tokenLabel(t), tokenSources(t, sources(m))].filter(Boolean).join(' · ') : page.id;
         now = button(tr("Remove"), { do: 'account-remove', id: page.id }, { vicon: 'trash', style: 'primary', color: RED });
     } else if (page.kind === 'wifi-forget') {
         title = tr("Forget network?");
@@ -886,12 +886,12 @@ function loginView(m) {
     };
 }
 
-const masked = (t, kind) => (kind === 'password' ? '路'.repeat(Math.min(24, t.length))
-    : t.length <= 4 ? t : '路'.repeat(Math.min(24, t.length - 4)) + t.slice(-4));
+const masked = (t, kind) => (kind === 'password' ? '·'.repeat(Math.min(24, t.length))
+    : t.length <= 4 ? t : '·'.repeat(Math.min(24, t.length - 4)) + t.slice(-4));
 
 function typeView(m, page) {
     const text = page.text || '';
-    const short = page.min && text.length < page.min ? tr(" 路 at least {0} characters", page.min) : '';
+    const short = page.min && text.length < page.min ? tr(" · at least {0} characters", page.min) : '';
     return {
         title: { text: page.title || '' },
         field: { text: page.secret ? masked(text, page.secret) : text, label: page.label ? page.label + short : '' },
@@ -962,7 +962,7 @@ function wifiOf(m) {
 }
 /* Its state line: [text, colour]. */
 function wifiState(w) {
-    const at = w.ssid ? ` 路 ${w.ssid}` : '';
+    const at = w.ssid ? ` · ${w.ssid}` : '';
     if (w.link === 'unavailable') {
         return [tr("Unavailable"), DIM];
     }
@@ -1019,10 +1019,10 @@ function wifiNets(w) {
 function netRow(w, n) {
     const q = strength(n.signal);
     const joined = n.current && (w.link === 'connected' || w.link === 'online');
-    const status = n.away ? tr("Saved 路 not in range") : n.current ? { online: tr("Online"), connected: tr("Connected"), connecting: tr("Connecting") }[w.link] || tr("Saved")
+    const status = n.away ? tr("Saved · not in range") : n.current ? { online: tr("Online"), connected: tr("Connected"), connecting: tr("Connecting") }[w.link] || tr("Saved")
         : n.saved ? tr("Saved") : n.secure ? tr("Secured") : tr("Open");
     const act = n.away || joined ? null : n.saved || !n.secure ? { do: 'wifi-join', ssid: n.ssid } : { do: 'wifi-password', ssid: n.ssid };
-    return { id: n.ssid, title: n.ssid, sub: [status, q && q[0], joined && bandOf(w)].filter(Boolean).join(' 路 '), subColor: n.current ? GREEN : DIM, plain: true,
+    return { id: n.ssid, title: n.ssid, sub: [status, q && q[0], joined && bandOf(w)].filter(Boolean).join(' · '), subColor: n.current ? GREEN : DIM, plain: true,
         vicon: n.secure && !n.saved ? 'lock' : 'wifi', iconColor: q ? q[1] : DIM, act,
         right: n.saved ? 'chip:' + tr('Forget') : act ? 'chevron' : '', chipColor: DIM,
         chipAct: n.saved ? { do: 'open', page: { name: 'confirm', kind: 'wifi-forget', ssid: n.ssid } } : null };
@@ -1050,7 +1050,7 @@ function wifiView(m) {
             empty: waiting ? tr("Waiting") : !w.enabled ? tr("Not used") : w.link === 'unavailable' ? tr("Unavailable") : scanning ? tr("Scanning") : tr("No networks") },
         icon: { vicon: 'wifi', kind: 'service', colors: LIT[s[1]] || '#7a808a,#3a3f47' },
         state: { text: s[0], color: s[1] },
-        info: { text: [w.ip && `IP ${w.ip}`, dbm].filter(Boolean).join(' 路 ') },
+        info: { text: [w.ip && `IP ${w.ip}`, dbm].filter(Boolean).join(' · ') },
         note: { text: String(m.uplinkNote || w.error || bandNote(w)).slice(0, 160) },
         // Allow 5 GHz, with an uplink that has it (mgu-uplink 0.7.6's wifi.allow5ghz)
         allow5: { items: !waiting && w.enabled && typeof w.allow5ghz === 'boolean' ? [{ id: 'allow5', title: tr("Allow 5 GHz"), sub: tr("May cause CarPlay issues"), subColor: DIM, plain: true,
