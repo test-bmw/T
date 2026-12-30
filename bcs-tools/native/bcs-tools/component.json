@@ -1,7 +1,7 @@
 {
   "id": "bcs-tools",
   "kind": "tool",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "license": "GPL-3.0-or-later",
   "title": "BCS Tools",
   "description": "Gives BCS Store BCS's own updater, also beside another Store, so that it can install and remove apps, change sources and restart the head unit",
